@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calm Storm Trading | Polygon Trading for ArtHashChain</title>
+  <!-- Google Fonts for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0B1120, #03060F);
+      color: #EFF3FC;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom utility classes */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(72, 187, 255, 0.12);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(82, 182, 254, 0.12);
+      backdrop-filter: blur(2px);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #7BC9FF;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(82, 182, 254, 0.3);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #FFFFFF, #9AC8FF);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+      color: #F0F6FF;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #D9ECFF;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: #B9D6F0;
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    /* Buttons & CTAs */
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #25D366;
+      color: #0A2617;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-wa i {
+      font-size: 1.5rem;
+    }
+
+    .btn-wa:hover {
+      background: #20B859;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border: 1.5px solid rgba(123, 201, 255, 0.6);
+      color: #B9E2FF;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(123, 201, 255, 0.08);
+      border-color: #7BC9FF;
+      color: white;
+    }
+
+    /* cards grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: rgba(15, 25, 45, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 28px 24px;
+      border: 1px solid rgba(72, 187, 255, 0.2);
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(82, 182, 254, 0.5);
+      background: rgba(20, 32, 55, 0.7);
+      transform: translateY(-5px);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      color: #5DB9FF;
+      margin-bottom: 20px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      background: linear-gradient(145deg, #2C4F7C, #1B3A5C);
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    /* ecosystem highlight */
+    .ecosystem-badge {
+      background: linear-gradient(115deg, #161F33, #0A1020);
+      padding: 20px 28px;
+      border-radius: 28px;
+      border-left: 6px solid #25D366;
+      margin: 40px 0 20px;
+    }
+
+    /* footer */
+    .footer {
+      padding: 40px 0 48px;
+      text-align: center;
+      border-top: 1px solid rgba(72, 187, 255, 0.15);
+      font-size: 0.85rem;
+      color: #8AA2C0;
+    }
+
+    .disclaimer {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 24px;
+      padding: 20px;
+      font-size: 0.75rem;
+      color: #9BB1CE;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 60px 0;
+      }
+      h1 {
+        font-size: 2.3rem;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .btn-wa {
+        padding: 12px 28px;
+        font-size: 1rem;
+      }
+    }
+
+    /* storm animation subtle */
+    .storm-accent {
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%237BC9FF" stroke-width="0.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>') no-repeat center;
+      opacity: 0.05;
+    }
+    .hero-section {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main website: CALM STORM TRADING -->
+  <main>
+    <!-- Hero Section -->
+    <section class="section hero-section">
+      <div class="container">
+        <span class="badge"><i class="fas fa-bolt" style="margin-right: 6px;"></i> Polygon Ecosystem Partner</span>
+        <h1>Calm Storm Trading<br><span style="font-size: 1.8rem; display: block; color:#B6DAFF;">Seamless Polygon Trades for ArtHashChain</span></h1>
+        <p class="hero-sub">Professional, human-assisted trading of Polygon (POL) within the ArtHashChain ecosystem. Fast execution, transparent pricing, and direct support via WhatsApp Business.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+          <a href="https://wa.me/2348130448656?text=Hello%20Calm%20Storm%20Trading%2C%20I%27m%20interested%20in%20trading%20Polygon%20(POL)%20for%20my%20ArtHashChain%20activities.%20Please%20share%20details." 
+             class="btn-wa" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Trade Polygon Now
+          </a>
+          <a href="#how-it-works" class="btn-outline-light">
+            <i class="fas fa-chevron-down"></i> How it works
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section class="section">
+      <div class="container">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 40px;">
+          <span class="badge"><i class="fas fa-gem"></i> Our edge</span>
+          <h2>Calm & reliable trading desk</h2>
+          <p style="color: #B9D6F0;">No bots, no hidden complexity — just real support for Polygon trades inside the ArtHashChain universe.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon"><i class="fab fa-polygon"></i></div>
+            <h3>Polygon (POL) Liquidity</h3>
+            <p>Access to fast, low-cost Polygon trades. We assist with buying, selling, or swapping POL for ArtHashChain ecosystem needs.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-headset"></i></div>
+            <h3>WhatsApp Concierge</h3>
+            <p>Real-time conversation with our trading team. Confirm prices, wallet addresses, and settle trades within minutes.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>ArtHashChain Alignment</h3>
+            <p>Deep understanding of ArtHashChain tokenomics. We help you integrate Polygon trading with the wider ecosystem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section (3 steps) -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 48px;">
+          <span class="badge"><i class="fas fa-compass"></i> Simple Process</span>
+          <h2>Start trading in three steps</h2>
+          <p style="color: #B9D6F0;">Transparent, secure, and human-guided — you stay in control.</p>
+        </div>
+        <div class="step-list" style="max-width: 720px; margin: 0 auto;">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div><h3 style="margin-bottom: 6px;">Contact us on WhatsApp</h3><p>Click the WhatsApp button, send a message with your trading intent (buy/sell amount).</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div><h3 style="margin-bottom: 6px;">Confirm details & rate</h3><p>Our team shares live Polygon price, execution quote, and wallet instructions for ArtHashChain.</p></div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div><h3 style="margin-bottom: 6px;">Complete the trade</h3><p>Transfer POL or fiat equivalent, receive confirmation, and we finalize settlement on Polygon network.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Polygon + ArtHashChain Synergy -->
+    <section class="section">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+          <div style="flex: 1.2;">
+            <span class="badge"><i class="fas fa-link"></i> Ecosystem synergy</span>
+            <h2>Why Polygon + ArtHashChain?</h2>
+            <p style="margin-bottom: 20px;">Polygon’s low fees and high throughput make it the ideal settlement layer for ArtHashChain’s digital art, collectibles, and utility tokens. Calm Storm Trading bridges the gap, offering direct trading support for community members, creators, and collectors.</p>
+            <ul style="list-style: none; margin-bottom: 28px;">
+              <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #25D366; margin-right: 10px;"></i> Near-zero gas fees compared to Ethereum mainnet</li>
+              <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #25D366; margin-right: 10px;"></i> Finality in seconds — perfect for rapid trading</li>
+              <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #25D366; margin-right: 10px;"></i> Native compatibility with ArtHashChain smart contracts</li>
+            </ul>
+            <div class="ecosystem-badge">
+              <i class="fas fa-store" style="margin-right: 12px; font-size: 1.4rem; vertical-align: middle;"></i>
+              <span style="font-weight: 500;">Trusted by ArtHashChain community — seamless POL management.</span>
+            </div>
+          </div>
+          <div style="flex: 0.8; text-align: center;">
+            <i class="fas fa-charging-station" style="font-size: 5rem; color: #2F6EB3; opacity: 0.7;"></i>
+            <p style="margin-top: 12px; font-size: 0.9rem;">⚡ Calm Storm Trading <br>Bridge to Web3</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- dedicated cta section + extra trust -->
+    <section class="section" style="background: radial-gradient(ellipse at 50% 30%, #0F1A2C, #03060F);">
+      <div class="container" style="text-align: center;">
+        <h2 style="font-size: 2rem;">Ready to trade Polygon for ArtHashChain?</h2>
+        <p style="max-width: 560px; margin: 16px auto 32px; font-size: 1.1rem;">Our trading desk is one message away — get personal assistance, live quotes, and fast settlement via WhatsApp Business.</p>
+        <a href="https://wa.me/2348130448656?text=Hi%20Calm%20Storm%20Trading%2C%20I%20need%20assistance%20trading%20Polygon%20(POL)%20for%20ArtHashChain.%20My%20wallet%20is%20ready." 
+           class="btn-wa" target="_blank" rel="noopener noreferrer" style="font-size: 1.2rem; padding: 16px 44px;">
+          <i class="fab fa-whatsapp"></i> Start on WhatsApp
+        </a>
+        <div style="margin-top: 48px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; font-size: 0.85rem; color: #8FB2DA;">
+          <span><i class="far fa-clock"></i> Response within 1 hour</span>
+          <span><i class="fas fa-lock"></i> Encrypted chat</span>
+          <span><i class="fas fa-chart-line"></i> Real-time POL quotes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer & Footer -->
+    <div class="container">
+      <div class="disclaimer">
+        <i class="fas fa-scale-balanced" style="margin-right: 8px;"></i> <strong>Legal & risk notice:</strong> Calm Storm Trading provides personal trading assistance and is not a registered exchange. All transactions are arranged via WhatsApp Business and settled directly between parties. Polygon (POL) trading involves market risk. Users are responsible for tax compliance and verifying counterparty details. By using our service you agree to terms confirmed individually via WhatsApp.
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; align-items: center; margin-bottom: 24px;">
+          <div><strong style="font-size: 1.3rem; letter-spacing: -0.5px;">🌩️ Calm Storm Trading</strong><br> Polygon trading for ArtHashChain ecosystem</div>
+          <div><i class="fab fa-whatsapp" style="margin-right: 6px;"></i> WhatsApp Business: +2347030400754 <br><span style="font-size: 0.7rem;">Powered by CALM STORM GLOBAL RESOURCES</span></div>
+        </div>
+        <hr style="border-color: rgba(123, 201, 255, 0.2); margin: 20px 0;">
+        <p>© 2025 Calm Storm Trading — All support handled via official WhatsApp channel. Not affiliated with Polygon Foundation or ArtHashChain, but an independent service provider.</p>
+        <p style="margin-top: 12px;"><i class="fas fa-dragon"></i> Empowering Polygon trades within the new wave of digital creativity.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- optional smooth anchor behavior + dynamic update for demo WA number, but real WA number must be changed -->
+  <script>
+    (function() {
+      // Replace the demo WhatsApp number placeholder with your actual business number.
+      // For demo purposes, the code below shows how to update all WA links.
+      // IMPORTANT: replace '1234567890' with YOUR ACTUAL WHATSAPP BUSINESS PHONE NUMBER (international format, no plus, just digits)
+      const YOUR_ACTUAL_WHATSAPP = "1234567890";  // <-- CHANGE THIS TO YOUR REAL WHATSAPP BUSINESS NUMBER (e.g., 15551234567)
+      const prefillMessages = [
+        "Hello%20Calm%20Storm%20Trading%2C%20I%27m%20interested%20in%20trading%20Polygon%20(POL)%20for%20my%20ArtHashChain%20activities.%20Please%20share%20details.",
+        "Hi%20Calm%20Storm%20Trading%2C%20I%20need%20assistance%20trading%20Polygon%20(POL)%20for%20ArtHashChain.%20My%20wallet%20is%20ready."
+      ];
+      
+      const allWaLinks = document.querySelectorAll('a[href*="wa.me/1234567890"]');
+      if (YOUR_ACTUAL_WHATSAPP && YOUR_ACTUAL_WHATSAPP !== "1234567890") {
+        allWaLinks.forEach(link => {
+          let oldHref = link.getAttribute('href');
+          let newHref = oldHref.replace('1234567890', YOUR_ACTUAL_WHATSAPP);
+          link.setAttribute('href', newHref);
+        });
+      } else if (YOUR_ACTUAL_WHATSAPP === "1234567890") {
+        console.warn("⚠️ Calm Storm Trading: Please replace the WhatsApp number placeholder with your actual business number in the script and HTML links (search 1234567890).");
+        // add a small visual warning for demo but still functional
+        const footerNote = document.querySelector('.footer');
+        if(footerNote) {
+          const warnSpan = document.createElement('div');
+          warnSpan.style.background = '#FFD96622';
+          warnSpan.style.padding = '4px 12px';
+          warnSpan.style.borderRadius = '28px';
+          warnSpan.style.fontSize = '0.7rem';
+          warnSpan.style.marginTop = '12px';
+          warnSpan.innerHTML = '<i class="fas fa-edit"></i> For seamless trading';
+          footerNote.appendChild(warnSpan);
+        }
+      }
+      
+      // smooth scroll for anchor
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if(targetId === "#" || !targetId) return;
+          const targetElement = document.querySelector(targetId);
+          if(targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
